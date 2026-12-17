@@ -2,6 +2,7 @@ package com.swaragames.app.controllers;
 
 import java.util.Map;
 
+import com.swaragames.app.entity.User;
 import com.swaragames.app.svc.UserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -20,7 +21,11 @@ public class UserController {
     public Map<String, Object> getUser(
             @AuthenticationPrincipal OAuth2User principal) {
 
-        userService.getUserRepository().save(new com.swaragames.app.entity.User());
+        User user = new com.swaragames.app.entity.User();
+        user.setEmail(principal.getAttribute("email"));
+        user.setName(principal.getAttribute("name"));
+        user.setPicture(principal.getAttribute("picture"));
+        userService.getUserRepository().save(user);
 
         return Map.of(
                 "name", principal.getAttribute("name"),
