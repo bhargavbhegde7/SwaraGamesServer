@@ -1,4 +1,4 @@
-package com.swaragames.app.SwaraGamesServer;
+package com.swaragames.app;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,4 +1,4 @@
-package com.swaragames.app.SwaraGamesServer.controllers;
+package com.swaragames.app.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
