@@ -25,7 +25,7 @@ public class UserController {
         user.setEmail(principal.getAttribute("email"));
         user.setName(principal.getAttribute("name"));
         user.setPicture(principal.getAttribute("picture"));
-        userService.getUserRepository().save(user);
+        userService.saveUser(user);
 
         return Map.of(
                 "name", principal.getAttribute("name"),
